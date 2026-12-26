@@ -129,7 +129,7 @@ if ($DiscordWebhook) {
                     description = $description
                     color = $embedColor
                     footer = @{
-                        text = "Timeless Florals"
+                        text = "Timeless Florals - Florist Shop"
                     }
                     timestamp = (Get-Date).ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ssZ")
                 }

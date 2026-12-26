@@ -61,7 +61,7 @@ class WeddingUserV1GrpcClient {
   static WeddingUserV1GrpcClient connect() {
     final base = Uri.parse(AppConfig.grpcBaseUrl);
     final secure = base.scheme == 'https';
-    final port = base.hasPort ? base.port : (secure ? 443 : 50051);
+    final port = base.hasPort ? base.port : (secure ? 443 : 15051);
 
     if (kReleaseMode && !secure) {
       throw StateError('Release gRPC wajib menggunakan TLS.');

@@ -43,7 +43,7 @@ class NotificationService {
     'wedding_notifications_v2',
     'Notifikasi Wedding',
     description:
-        'Notifikasi dari aplikasi Timeless Florals',
+        'Notifikasi dari aplikasi Timeless Florals - Florist Shop',
     importance: Importance.high,
     playSound: true,
     sound: RawResourceAndroidNotificationSound(_chimeResource),
@@ -121,7 +121,7 @@ class NotificationService {
       requestSoundPermission: true,
     );
     const windowsSettings = WindowsInitializationSettings(
-      appName: 'Timeless Florals',
+      appName: 'Timeless Florals - Florist Shop',
       appUserModelId: 'com.wedding.flowerdecorations',
       guid: 'a1b2c3d4-e5f6-7890-abcd-ef1234567890',
     );

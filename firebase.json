@@ -33,7 +33,7 @@
       "anonymous": true,
       "emailPassword": true,
       "googleSignIn": {
-        "oAuthBrandDisplayName": "Timeless Florals",
+        "oAuthBrandDisplayName": "Timeless Florals - Florist Shop",
         "supportEmail": "support@undefined.firebaseapp.com"
       }
     }

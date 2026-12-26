@@ -479,7 +479,7 @@ abstract class AppLocalizations {
   /// No description provided for @agreeSuffix.
   ///
   /// In en, this message translates to:
-  /// **'Timeless Florals.'**
+  /// **'Timeless Florals - Florist Shop.'**
   String get agreeSuffix;
 
   /// No description provided for @agreeTerms.
@@ -503,7 +503,7 @@ abstract class AppLocalizations {
   /// No description provided for @agreementSuffix.
   ///
   /// In en, this message translates to:
-  /// **'Timeless Florals.'**
+  /// **'Timeless Florals - Florist Shop.'**
   String get agreementSuffix;
 
   /// No description provided for @all.
@@ -539,7 +539,7 @@ abstract class AppLocalizations {
   /// No description provided for @appDescription.
   ///
   /// In en, this message translates to:
-  /// **'Timeless Florals helps you find the perfect Timeless Florals. Explore packages, search by image, and order easily.'**
+  /// **'Timeless Florals - Florist Shop helps you find the perfect Timeless Florals - Florist Shop. Explore packages, search by image, and order easily.'**
   String get appDescription;
 
   /// No description provided for @appLock.
@@ -551,7 +551,7 @@ abstract class AppLocalizations {
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Timeless Florals'**
+  /// **'Timeless Florals - Florist Shop'**
   String get appName;
 
   /// No description provided for @appPolicy.
@@ -563,7 +563,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Timeless Florals'**
+  /// **'Timeless Florals - Florist Shop'**
   String get appTitle;
 
   /// No description provided for @appVersion.
@@ -5543,7 +5543,7 @@ abstract class AppLocalizations {
   /// No description provided for @welcomeToShopTimelessFlorals.
   ///
   /// In en, this message translates to:
-  /// **'Welcome to Shop Timeless Florals'**
+  /// **'Welcome to Shop Timeless Florals - Florist Shop'**
   String get welcomeToShopTimelessFlorals;
 
   /// No description provided for @whatsapp.

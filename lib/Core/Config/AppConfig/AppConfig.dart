@@ -59,7 +59,7 @@ class AppConfig {
     final raw = dotenv
         .get(
           'GRPC_BASE_URL',
-          fallback: kReleaseMode ? '' : 'http://127.0.0.1:50051',
+          fallback: kReleaseMode ? '' : 'http://127.0.0.1:15051',
         )
         .trim()
         .replaceAll(RegExp(r'/+$'), '');

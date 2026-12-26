@@ -1,11 +1,14 @@
 name: mobile_app
-description: "Timeless Florals"
+description: "Timeless Florals - Florist Shop"
 publish_to: 'none'
-# Semver x.y.z pubspec + build number N yang naik OTOMATIS TIAP SABTU lewat
-# scripts/bump_weekly_version.ps1 terjadwal.
-# VersionName "1.0.0.<N>" yang tampil di HP di-derive di android/app/build.gradle.kts
-# karena pubspec hanya menerima semver x.y.z+build.
-version: 1.0.0+3
+# Semver x.y.z pubspec + build number N.
+# Skema versi:
+# - Release        : 1.0.0
+# - Bug fix        : 1.0.1, 1.0.2, 1.0.3, ...
+# - Perubahan besar: 2.0.0, 3.0.0, 4.0.0, ...
+# Build number (+N) naik otomatis tiap Sabtu lewat scripts/bump_weekly_version.ps1.
+# VersionName "1.0.0.<N>" yang tampil di HP di-derive di android/app/build.gradle.kts.
+version: 1.0.0+1
 
 environment:
   sdk: ^3.12.1

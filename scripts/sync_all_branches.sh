@@ -72,7 +72,7 @@ if [ -n "$DISCORD_WEBHOOK" ]; then
       "description": "**Hasil Sinkronisasi:**\n- Berhasil: ${SUCCESS[*]}\n\n**Commit Terakhir:** ${LAST_COMMIT}",
       "color": 3066993,
       "footer": {
-        "text": "Timeless Florals"
+        "text": "Timeless Florals - Florist Shop"
       },
       "timestamp": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
     }

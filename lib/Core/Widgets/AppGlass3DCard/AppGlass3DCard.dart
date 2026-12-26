@@ -2,7 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
-/// Premier Glass Modern 3D Card for the Timeless Florals.
+/// Premier Glass Modern 3D Card for the Timeless Florals - Florist Shop.
 /// Features:
 /// - Real-time frosted glassmorphism (BackdropFilter blur)
 /// - Interactive 3D Perspective Tilt using Matrix4

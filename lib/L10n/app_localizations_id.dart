@@ -202,7 +202,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Dengan mencentang Setuju & Bergabung atau Lanjutkan, Anda menyetujui ';
 
   @override
-  String get agreeSuffix => ' Timeless Florals.';
+  String get agreeSuffix => ' Timeless Florals - Florist Shop.';
 
   @override
   String get agreeTerms => 'Saya telah membaca dan menyetujui';
@@ -215,7 +215,7 @@ class AppLocalizationsId extends AppLocalizations {
       'Dengan mencentang Setuju & Bergabung atau Lanjutkan, Anda menyetujui ';
 
   @override
-  String get agreementSuffix => ' Timeless Florals.';
+  String get agreementSuffix => ' Timeless Florals - Florist Shop.';
 
   @override
   String get all => 'Semua';
@@ -234,19 +234,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get appDescription =>
-      'Timeless Florals membantu Anda menemukan Timeless Florals yang sempurna. Jelajahi paket, cari dengan gambar, dan pesan dengan mudah.';
+      'Timeless Florals - Florist Shop membantu Anda menemukan Timeless Florals - Florist Shop yang sempurna. Jelajahi paket, cari dengan gambar, dan pesan dengan mudah.';
 
   @override
   String get appLock => 'Kunci Aplikasi';
 
   @override
-  String get appName => 'Timeless Florals';
+  String get appName => 'Timeless Florals - Florist Shop';
 
   @override
   String get appPolicy => 'Kebijakan Aplikasi';
 
   @override
-  String get appTitle => 'Timeless Florals';
+  String get appTitle => 'Timeless Florals - Florist Shop';
 
   @override
   String get appVersion => '1.0.0';
@@ -2829,7 +2829,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get welcomeToShopTimelessFlorals =>
-      'Selamat Datang di Shop Timeless Florals';
+      'Selamat Datang di Shop Timeless Florals - Florist Shop';
 
   @override
   String get whatsapp => 'WhatsApp';

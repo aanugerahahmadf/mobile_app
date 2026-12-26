@@ -1,8 +1,8 @@
 # Dokumentasi Lengkap GraphQL dan gRPC
 
-## Timeless Florals
+## Timeless Florals - Florist Shop
 
-Dokumentasi ini menjelaskan implementasi lengkap GraphQL dan gRPC di aplikasi Timeless Florals.
+Dokumentasi ini menjelaskan implementasi lengkap GraphQL dan gRPC di aplikasi Timeless Florals - Florist Shop.
 
 ---
 
@@ -1189,7 +1189,7 @@ Future<void> refreshAuth() async {
 
 ## Kesimpulan
 
-Aplikasi Timeless Florals menggunakan **hybrid architecture** yang menggabungkan:
+Aplikasi Timeless Florals - Florist Shop menggunakan **hybrid architecture** yang menggabungkan:
 
 1. **Firebase Data Connect (GraphQL)** untuk data wedding decoration yang relational
 2. **Laravel GraphQL** untuk operasi bisnis yang sudah ada

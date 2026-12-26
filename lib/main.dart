@@ -166,7 +166,7 @@ class _TimelessFloralsAppState extends ConsumerState<TimelessFloralsApp>
         ),
       ),
       child: MaterialApp.router(
-      title: 'Timeless Florals',
+      title: 'Timeless Florals - Florist Shop',
       onGenerateTitle: (context) => AppLocalizations.of(context)!.appTitle,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
