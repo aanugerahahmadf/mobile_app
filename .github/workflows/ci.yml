@@ -3,14 +3,20 @@ name: CI
 on:
   push:
     branches:
-      - main
+      - '1.0.0'
+      - '2.0.0'
+      - '3.0.0'
+      - '4.0.0'
       - develop
       - chore/complete-mobile-tests-and-chat
       - dependabot/npm_and_yarn/functions/npm_and_yarn-a18cab04ac
       - v0/mobile-fullstack-ci
   pull_request:
     branches:
-      - main
+      - '1.0.0'
+      - '2.0.0'
+      - '3.0.0'
+      - '4.0.0'
       - chore/complete-mobile-tests-and-chat
       - v0/mobile-fullstack-ci
 
