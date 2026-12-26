@@ -100,6 +100,11 @@ jobs:
           echo "PUSHER_APP_KEY=mrrifx7p7ewh6sk2vrfq" >> .env
           echo "PUSHER_APP_CLUSTER=mt1" >> .env
 
+      - name: Increase Gradle memory
+        run: |
+          echo "org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g" >> android/gradle.properties
+          echo "org.gradle.jvmargs=-Xmx2g -XX:MaxMetaspaceSize=1g" >> gradle.properties 2>/dev/null || true
+
       - name: Build APK
         run: flutter build apk --release --no-tree-shake-icons
 
