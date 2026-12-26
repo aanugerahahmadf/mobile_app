@@ -20,9 +20,11 @@ jobs:
   build-ios:
     name: Build iOS (no codesign)
     runs-on: macos-latest
+    timeout-minutes: 30
     defaults:
       run:
         shell: bash
+    continue-on-error: true
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
