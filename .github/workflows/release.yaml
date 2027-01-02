@@ -4,12 +4,17 @@ on:
   push:
     tags: ['v*']
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Optional semver tag to create GitHub Release on manual run (e.g. v1.0.1)'
+        required: false
+        type: string
   schedule:
     # Rilis otomatis setiap hari Sabtu (00:00 UTC)
     - cron: '0 0 * * 6'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: release-${{ github.ref }}
@@ -26,6 +31,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -95,10 +102,14 @@ jobs:
   release:
     name: Create GitHub Release
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'schedule'
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'schedule' || inputs.release_tag != ''
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Download artifacts
         uses: actions/download-artifact@v4
@@ -108,28 +119,52 @@ jobs:
 
       - name: Compute release name
         id: relname
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF_NAME: ${{ github.ref_name }}
+          INPUT_TAG: ${{ inputs.release_tag }}
+          RUN_NUMBER: ${{ github.run_number }}
         run: |
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            echo "name=Weekly $(date -u +%Y.%m.%d)" >> $GITHUB_OUTPUT
-            echo "tag=weekly-$(date -u +%Y%m%d)-${{ github.run_number }}" >> $GITHUB_OUTPUT
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            echo "name=Weekly $(date -u +%Y.%m.%d)" >> "$GITHUB_OUTPUT"
+            echo "tag=weekly-$(date -u +%Y%m%d)-${RUN_NUMBER}" >> "$GITHUB_OUTPUT"
+            echo "prerelease=false" >> "$GITHUB_OUTPUT"
           else
-            echo "name=${{ github.ref_name }}" >> $GITHUB_OUTPUT
-            echo "tag=${{ github.ref_name }}" >> $GITHUB_OUTPUT
+            TAG="$REF_NAME"
+            if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+              TAG="$INPUT_TAG"
+            fi
+            if ! echo "$TAG" | grep -Eq '^v?[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$'; then
+              echo "Invalid release tag: $TAG" >&2
+              exit 1
+            fi
+            echo "name=${TAG}" >> "$GITHUB_OUTPUT"
+            echo "tag=${TAG}" >> "$GITHUB_OUTPUT"
+            if echo "$TAG" | grep -Eqi '(alpha|beta|rc)'; then
+              echo "prerelease=true" >> "$GITHUB_OUTPUT"
+            else
+              echo "prerelease=false" >> "$GITHUB_OUTPUT"
+            fi
           fi
 
       - name: Generate release notes
+        env:
+          REL_NAME: ${{ steps.relname.outputs.name }}
         run: |
-          echo "## Release ${{ steps.relname.outputs.name }}" > release-notes.md
-          echo "" >> release-notes.md
-          echo "APK & AAB dibangun otomatis oleh GitHub Actions." >> release-notes.md
+          {
+            echo "## Release ${REL_NAME}"
+            echo ""
+            echo "APK & AAB dibangun otomatis oleh GitHub Actions."
+          } > release-notes.md
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.relname.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           name: Release ${{ steps.relname.outputs.name }}
           body_path: release-notes.md
           draft: false
-          prerelease: ${{ contains(github.ref_name, 'beta') || contains(github.ref_name, 'alpha') }}
+          prerelease: ${{ steps.relname.outputs.prerelease == 'true' }}
           files: release-artifacts/**
           generate_release_notes: true

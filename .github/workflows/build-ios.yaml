@@ -3,7 +3,7 @@ name: Build iOS
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main]
+    branches: ['1.0.0', '2.0.0', '3.0.0', '4.0.0', 'main']
 
 concurrency:
   group: ios-build-${{ github.ref }}
