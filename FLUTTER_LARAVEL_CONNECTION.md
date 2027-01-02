@@ -83,7 +83,7 @@ API_BASE_URL=http://localhost:8000/api
 
 ### Skenario 4: Docker Compose
 
-Jika Laravel dijalankan via Docker Compose (`docker-compose.yml`), port tetap `8000`:
+Jika Laravel dijalankan via Docker Compose (`docker-compose.yaml`), port tetap `8000`:
 
 ```env
 # Android Emulator

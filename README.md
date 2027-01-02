@@ -187,8 +187,8 @@ flutter build apk --release
 
 | Workflow | Trigger | Result |
 | --- | --- | --- |
-| `.github/workflows/ci.yml` | Push to `main`/`develop`; pull request to `main` | Gets packages, generates localization, analyzes, tests, builds a release APK, and retains it as an artifact for 7 days. |
-| `.github/workflows/release.yml` | `v*` tag or manual dispatch | Builds APK/AAB, uploads artifacts, and creates a GitHub Release for a version tag. |
+| `.github/workflows/ci.yaml` | Push to `main`/`develop`; pull request to `main` | Gets packages, generates localization, analyzes, tests, builds a release APK, and retains it as an artifact for 7 days. |
+| `.github/workflows/release.yaml` | `v*` tag or manual dispatch | Builds APK/AAB, uploads artifacts, and creates a GitHub Release for a version tag. |
 
 Create a tagged release:
 
